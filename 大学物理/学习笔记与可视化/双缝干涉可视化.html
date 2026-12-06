@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)https://iapetussss.github.io/phiscal_Young-s_Double_Slit/ -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>双缝干涉可视化</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Cdefs/%3E%3Crect width=&#39;64&#39; height=&#39;64&#39; rx=&#39;12&#39; fill=&#39;%23f0f2f5&#39;/%3E%3Ccircle cx=&#39;32&#39; cy=&#39;32&#39; r=&#39;22&#39; fill=&#39;%23007bff&#39; opacity=&#39;0.15&#39;/%3E%3Ctext x=&#39;32&#39; y=&#39;38&#39; font-size=&#39;22&#39; text-anchor=&#39;middle&#39; fill=&#39;%23007bff&#39; font-family=&#39;system-ui, -apple-system, Segoe UI, Roboto, Arial&#39; font-weight=&#39;700&#39;%3EDS%3C/text%3E%3C/svg%3E">
+  
+  <style>
+    /* 1. 变量定义：简约科技风（科学蓝） */
+    :root {
+      --color-primary: #007bff; /* 科学蓝/强调色 */
+      --color-secondary: #28a745; /* 绿色辅助 */
+      --color-bg: #f0f2f5; /* 浅灰色背景 */
+      --color-card-bg: #ffffff; /* 白色卡片 */
+      --color-text: #333333; /* 主文本深色 */
+      --color-muted: #6c757d; /* 次要文本/提示 */
+      --color-border: #dee2e6; /* 边框 */
+      --color-danger: #dc3545; /* 危险/重置 */
+      --color-caliper: #ff4757; /* 卡尺颜色-醒目红 */
+    }
+
+    /* 2. 基础样式 */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      margin: 0;
+      padding: 0;
+    }
+    
+    .topbar {
+      background-color: var(--color-card-bg);
+      border-bottom: 1px solid var(--color-border);
+      padding: 10px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+    .topbar .title {
+      font-size: 1.5em;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+    .container {
+      max-width: 1400px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 25px;
+    }
+
+    /* 3. 卡片和标题 */
+    .card {
+      background-color: var(--color-card-bg);
+      border-radius: 8px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-left: 4px solid var(--color-primary); /* 强调色左边框 */
+    }
+    h2, h3 {
+      color: var(--color-text);
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 8px;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+    h2 { font-size: 1.6em; color: var(--color-primary); }
+    h3 { font-size: 1.2em; }
+    .subtle { color: var(--color-muted); font-size: 0.9em; margin-bottom: 15px; }
+
+    /* 4. 表单与控制 */
+    .panel-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 15px;
+    }
+    .panel-row > div { flex-grow: 1; }
+    label {
+      display: block;
+      font-size: 0.9em;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--color-text);
+    }
+    .range { 
+      width: 100%;
+      accent-color: var(--color-primary); /* 滑块使用强调色 */
+    }
+    .input { 
+      width: calc(100% - 10px);
+      padding: 6px;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      margin-top: 5px;
+    }
+
+    /* 5. 按钮样式 */
+    .btn {
+      padding: 8px 15px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .btn.secondary {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      border-color: var(--color-border);
+    }
+    .btn.danger {
+      background-color: var(--color-danger);
+      color: white;
+      border-color: var(--color-danger);
+    }
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    /* 6. 复选框 */
+    .checkbox-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .checkbox-wrap input[type="checkbox"] {
+        accent-color: var(--color-primary);
+    }
+    .checkbox-wrap label {
+        margin-bottom: 0;
+        font-weight: normal;
+    }
+
+    /* 7. KPI 关键指标 */
+    .kpi {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      padding: 10px 0;
+      border-top: 2px dashed var(--color-border);
+      flex-wrap: wrap;
+    }
+    .kpi .item {
+      text-align: center;
+      padding: 0 10px;
+      flex: 1;
+      min-width: 120px;
+    }
+    .kpi .val {
+      font-size: 1.8em;
+      font-weight: 700;
+      color: var(--color-primary); /* 使用强调色 */
+      margin-bottom: 2px;
+    }
+    .kpi .val.caliper-val {
+      color: var(--color-caliper); /* 卡尺相关数值用红色 */
+    }
+    .kpi .lab {
+      font-size: 0.8em;
+      color: var(--color-muted);
+    }
+
+    /* 8. 绘图区域 */
+    canvas.display { 
+      height: 320px; 
+      border: 1px solid var(--color-border);
+      background-color: #000;
+      margin-top: 10px;
+      cursor: crosshair; /* 卡尺区域鼠标样式 */
+      width: 100%;
+      display: block;
+    }
+    .intensity-plot { 
+      height: 150px; 
+      border: 1px solid var(--color-border);
+      background-color: #2a2a42; /* 光强图背景色 */
+      margin-top: 10px;
+      width: 100%;
+      display: block;
+    }
+    .legend { 
+      font-size: 12px; 
+      color: var(--color-muted); 
+      margin-top: 5px;
+    }
+
+    /* 9. 公式和步骤 */
+    #formula-section p, ol {
+      font-size: 0.95em;
+      line-height: 1.8;
+      color: var(--color-text);
+    }
+    #formula-section .formula {
+      background-color: #f8f9fa;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 10px 0;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+    ol {
+      margin-left: -10px;
+    }
+
+    /* 卡尺提示文本 */
+    .caliper-note {
+      color: var(--color-caliper);
+      font-size: 0.9em;
+      margin-top: 8px;
+      text-align: center;
+      font-weight: 500;
+    }
+  </style>
+
+</head>
+<body>
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="https://iapetussss.github.io/education" class="btn secondary" style="margin-right:8px;">← 返回资源页</a>
+    <div class="title">双缝干涉可视化</div>
+  </div>
+</header>
+<main class="container">
+  <div class="grid">
+    <section class="card">
+      <h2>参数与控制</h2>
+      <p class="subtle">调整光波波长、双缝间距和屏幕距离，观察干涉条纹的变化，拖动红色卡尺测量条纹间距并计算波长。</p>
+      
+      <div class="panel-row">
+        <div>
+          <label>波长 λ (nm)</label>
+          <input id="wavelength" type="range" class="range" min="380" max="780" step="1" value="550">
+          <input id="wavelengthN" type="number" class="input" min="380" max="780" step="1" value="550">
+        </div>
+        <div>
+          <label>双缝间距 d (μm)</label>
+          <input id="slitDistance" type="range" class="range" min="1" max="100" step="0.1" value="10">
+          <input id="slitDistanceN" type="number" class="input" min="1" max="100" step="0.1" value="10">
+        </div>
+      </div>
+      <div class="panel-row">
+        <div>
+          <label>屏幕距离 L (cm)</label>
+          <input id="screenDistance" type="range" class="range" min="10" max="200" step="1" value="100">
+          <input id="screenDistanceN" type="number" class="input" min="10" max="200" step="1" value="100">
+        </div>
+        <div>
+          <label>缝宽 a (μm)</label>
+          <input id="slitWidth" type="range" class="range" min="0.1" max="20" step="0.1" value="2">
+          <input id="slitWidthN" type="number" class="input" min="0.1" max="20" step="0.1" value="2">
+        </div>
+      </div>
+      
+      <div class="panel-row">
+        <button id="reset" class="btn danger">复位</button>
+        <div class="checkbox-wrap">
+          <input type="checkbox" id="showFormula" checked="">
+          <label for="showFormula">显示公式</label>
+        </div>
+        <div class="checkbox-wrap">
+          <input type="checkbox" id="showEnvelope" checked="">
+          <label for="showEnvelope">显示单缝衍射包络线</label>
+        </div>
+      </div>
+      
+      <div class="kpi" style="margin-top:12px;">
+        <div class="item"><div class="val" id="k-fringe-width">55.00 mm</div><div class="lab">理论条纹间距 Δx</div></div>
+        <div class="item"><div class="val caliper-val" id="k-caliper-distance">10.00 mm</div><div class="lab">卡尺测量间距 Δx</div></div>
+        <div class="item"><div class="val caliper-val" id="k-calculated-wavelength">100.0 nm</div><div class="lab">计算波长 λ</div></div>
+        <div class="item"><div class="val" id="k-max-order">4 (0)</div><div class="lab">物理可见最大级次</div></div>
+      </div>
+      <div id="k-view-note" class="legend" style="margin-top:4px;">格式：衍射极限级次 (视窗内级次)。衍射极限 = 单缝包络缺级决定的理论上限（d/a−1）；视窗内 = 当前显示范围（±10 mm）内可见的最大级次。</div>
+      
+      <div class="card" style="margin-top:12px;">
+        <h3>干涉图样模拟（拖动白色卡尺测量）</h3>
+        <canvas id="pattern" class="display" width="780" height="320" style="cursor: crosshair;"></canvas>
+        <div class="caliper-note">操作提示：点击白色卡尺并拖动，测量条纹间距，实时计算波长（公式：λ = Δx·d/L）</div>
+        <div class="legend">上方为干涉条纹模拟（含可拖动卡尺），下方为光强分布曲线。</div>
+      </div>
+      
+      <div class="card" style="margin-top:12px;">
+        <h3>光强分布曲线</h3>
+        <canvas id="intensity" class="intensity-plot" width="780" height="150"></canvas>
+        <div class="legend">横轴：屏幕位置 (mm)，纵轴：相对光强。</div>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h3>实验原理</h3>
+      <p>双缝干涉是波动光学的经典实验，由托马斯·杨于1801年首次进行。当相干光通过两个狭缝时，会在屏幕上形成明暗相间的干涉条纹。</p>
+      
+      <div id="formula-section" style="margin-top: 10px; display: block;">
+        <h3>干涉条纹公式</h3>
+        <p>条纹间距：</p>
+        <p class="formula">Δx = (λ·L) / d</p>
+        
+        <p>明条纹位置：</p>
+        <p class="formula">x = m·(λ·L)/d  (m = 0, ±1, ±2, …)</p>
+        
+        <p>暗条纹位置：</p>
+        <p class="formula">x = (m + 1/2)·(λ·L)/d  (m = 0, ±1, ±2, …)</p>
+        
+        <p>光强分布：</p>
+        <p class="formula">I = I₀·cos²(π·d·x/(λ·L)) · sinc²(π·a·x/(λ·L))</p>
+        
+        <p>卡尺波长计算：</p>
+        <p class="formula">λ = (Δx·d) / L</p>
+        
+        <p class="subtle" style="margin-top:10px;">其中，λ为波长，L为屏距，d为双缝间距，a为缝宽，Δx为卡尺测量间距。</p>
+      </div>
+      
+      <h3 style="margin-top:20px;">实验步骤</h3>
+      <ol>
+        <li>调整波长λ，观察不同颜色光的干涉条纹变化。</li>
+        <li>调整双缝间距d，观察条纹间距的变化。</li>
+        <li>调整屏幕距离L，观察条纹宽度的变化。</li>
+        <li>调整缝宽a，观察单缝衍射对双缝干涉的调制作用。</li>
+        <li>拖动红色卡尺测量相邻明纹/暗纹间距，观察计算波长与设定波长的一致性。</li>
+      </ol>
+      
+      <h3 style="margin-top:20px;">物理意义</h3>
+      <p>双缝干涉实验证明了光的波动性，是理解量子力学中波粒二象性的重要基础。条纹间距与波长成正比，与缝间距成反比，这反映了波的干涉规律。通过卡尺测量可以直观验证干涉公式的正确性。</p>
+      
+    </aside>
+  </div>
+</main>
+
+<script>
+  const el = id => document.getElementById(id);
+  const wavelength = el('wavelength'), wavelengthN = el('wavelengthN');
+  const slitDistance = el('slitDistance'), slitDistanceN = el('slitDistanceN');
+  const screenDistance = el('screenDistance'), screenDistanceN = el('screenDistanceN');
+  const slitWidth = el('slitWidth'), slitWidthN = el('slitWidthN');
+  const showFormula = el('showFormula');
+  const showEnvelope = el('showEnvelope');
+  const kFringeWidth = el('k-fringe-width');
+  const kCaliperDistance = el('k-caliper-distance');
+  const kCalculatedWavelength = el('k-calculated-wavelength');
+  const kMaxOrder = el('k-max-order');
+  const pattern = el('pattern'), patternCtx = pattern.getContext('2d');
+  const intensity = el('intensity'), intensityCtx = intensity.getContext('2d');
+  const resetBtn = el('reset');
+  const formulaSection = el('formula-section');
+
+  // 卡尺相关变量
+  let caliper1 = { x: 0, y: 0 }; // 左卡尺
+  let caliper2 = { x: 0, y: 0 }; // 右卡尺
+  let isDragging = null; // 跟踪当前拖动的卡尺 null/caliper1/caliper2
+
+  // 同步滑块和数字输入框
+  function sync(a, b) {
+    a.addEventListener('input', () => { 
+      b.value = a.value; 
+      redraw(); 
+    });
+    b.addEventListener('change', () => { 
+      a.value = b.value; 
+      b.value = a.value; 
+      redraw(); 
+    });
+  }
+  sync(wavelength, wavelengthN);
+  sync(slitDistance, slitDistanceN);
+  sync(screenDistance, screenDistanceN);
+  sync(slitWidth, slitWidthN);
+
+  // 获取参数
+  function params() {
+    const lambda = +wavelengthN.value; // nm
+    const d = +slitDistanceN.value; // μm
+    const L = +screenDistanceN.value; // cm
+    const a = +slitWidthN.value; // μm
+    return { lambda, d, L, a };
+  }
+
+  // 波长到RGB颜色的转换
+  function wavelengthToColor(wavelength) {
+    let r, g, b;
+    if (wavelength >= 380 && wavelength < 440) {
+      r = -1 * (wavelength - 440) / (440 - 380);
+      g = 0;
+      b = 1;
+    } else if (wavelength >= 440 && wavelength < 490) {
+      r = 0;
+      g = (wavelength - 440) / (490 - 440);
+      b = 1;
+    } else if (wavelength >= 490 && wavelength < 510) {
+      r = 0;
+      g = 1;
+      b = -1 * (wavelength - 510) / (510 - 490);
+    } else if (wavelength >= 510 && wavelength < 580) {
+      r = (wavelength - 510) / (580 - 510);
+      g = 1;
+      b = 0;
+    } else if (wavelength >= 580 && wavelength < 645) {
+      r = 1;
+      g = -1 * (wavelength - 645) / (645 - 580);
+      b = 0;
+    } else if (wavelength >= 645 && wavelength <= 780) {
+      r = 1;
+      g = 0;
+      b = 0;
+    } else {
+      r = 0.5;
+      g = 0.5;
+      b = 0.5;
+    }
+
+    let factor = 0.1;
+    if (wavelength >= 380 && wavelength < 420) {
+      factor = 0.3 + 0.7 * (wavelength - 380) / (420 - 380);
+    } else if (wavelength >= 420 && wavelength <= 700) {
+      factor = 1.0;
+    } else if (wavelength > 700 && wavelength <= 780) {
+      factor = 0.3 + 0.7 * (780 - wavelength) / (780 - 700);
+    }
+
+    r = Math.round(255 * Math.pow(r * factor, 0.8));
+    g = Math.round(255 * Math.pow(g * factor, 0.8));
+    b = Math.round(255 * Math.pow(b * factor, 0.8));
+
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+
+  // 双缝干涉强度计算（已将所有y替换为x）
+  function calculateIntensity(x, lambda, d, L, a) {
+    const lambda_m = lambda * 1e-9;
+    const d_m = d * 1e-6;
+    const L_m = L * 1e-2;
+    const a_m = a * 1e-6;
+    const x_m = x * 1e-3;
+
+    const theta = Math.atan(x_m / L_m);
+    const sin_theta = Math.sin(theta);
+
+    const phi = (2 * Math.PI * d_m * sin_theta) / lambda_m;
+    const interference = Math.pow(Math.cos(phi / 2), 2);
+
+    const beta = (Math.PI * a_m * sin_theta) / lambda_m;
+    let diffraction = 1;
+    if (Math.abs(beta) > 1e-10) {
+      diffraction = Math.pow(Math.sin(beta) / beta, 2);
+    }
+
+    return interference * diffraction;
+  }
+
+  // 视窗常量和坐标转换函数
+  const VIEW_HALF_MM = 10;
+  const mmRange = VIEW_HALF_MM * 2;
+  const getPxPerMm = (canvas) => canvas.width / mmRange;
+  const mmToPx = (mm, canvas) => (mm + VIEW_HALF_MM) * getPxPerMm(canvas);
+  const pxToMm = (px, canvas) => px / getPxPerMm(canvas) - VIEW_HALF_MM;
+
+  // 绘制卡尺
+  function drawCalipers() {
+    const w = pattern.width;
+    const h = pattern.height;
+    
+    // 卡尺样式
+    patternCtx.strokeStyle = 'var(--color-caliper)';
+    patternCtx.lineWidth = 2;
+    patternCtx.shadowColor = 'var(--color-caliper)';
+    patternCtx.shadowBlur = 5;
+
+    // 绘制左卡尺（垂直线+两端箭头）
+    patternCtx.beginPath();
+    // 垂直线
+    patternCtx.moveTo(caliper1.x, 10);
+    patternCtx.lineTo(caliper1.x, h - 10);
+    // 上箭头
+    patternCtx.moveTo(caliper1.x, 10);
+    patternCtx.lineTo(caliper1.x - 8, 20);
+    patternCtx.moveTo(caliper1.x, 10);
+    patternCtx.lineTo(caliper1.x + 8, 20);
+    // 下箭头
+    patternCtx.moveTo(caliper1.x, h - 10);
+    patternCtx.lineTo(caliper1.x - 8, h - 20);
+    patternCtx.moveTo(caliper1.x, h - 10);
+    patternCtx.lineTo(caliper1.x + 8, h - 20);
+    patternCtx.stroke();
+
+    // 绘制右卡尺（垂直线+两端箭头）
+    patternCtx.beginPath();
+    // 垂直线
+    patternCtx.moveTo(caliper2.x, 10);
+    patternCtx.lineTo(caliper2.x, h - 10);
+    // 上箭头
+    patternCtx.moveTo(caliper2.x, 10);
+    patternCtx.lineTo(caliper2.x - 8, 20);
+    patternCtx.moveTo(caliper2.x, 10);
+    patternCtx.lineTo(caliper2.x + 8, 20);
+    // 下箭头
+    patternCtx.moveTo(caliper2.x, h - 10);
+    patternCtx.lineTo(caliper2.x - 8, h - 20);
+    patternCtx.moveTo(caliper2.x, h - 10);
+    patternCtx.lineTo(caliper2.x + 8, h - 20);
+    patternCtx.stroke();
+
+    // 绘制间距标注线
+    const midY = h / 2;
+    patternCtx.lineWidth = 1;
+    patternCtx.setLineDash([5, 3]);
+    patternCtx.beginPath();
+    patternCtx.moveTo(caliper1.x, midY - 20);
+    patternCtx.lineTo(caliper2.x, midY - 20);
+    patternCtx.stroke();
+    patternCtx.setLineDash([]);
+
+    // 绘制标注文本
+    const deltaX = Math.abs(caliper2.x - caliper1.x) / getPxPerMm(pattern);
+    const midX = (caliper1.x + caliper2.x) / 2;
+    patternCtx.fillStyle = 'var(--color-caliper)';
+    patternCtx.font = '14px Arial';
+    patternCtx.textAlign = 'center';
+    patternCtx.fillText(`${deltaX.toFixed(2)} mm`, midX, midY - 25);
+
+    // 重置阴影
+    patternCtx.shadowBlur = 0;
+
+    // 计算并显示波长
+    const { d, L } = params();
+    // 单位转换：d(μm) → m，L(cm) → m，deltaX(mm) → m
+    const calculatedWavelength = (deltaX * 1e-3) * (d * 1e-6) / (L * 1e-2);
+    // 转换为nm并显示
+    const lambdaNm = calculatedWavelength * 1e9;
+    
+    // 更新KPI显示
+    kCaliperDistance.textContent = deltaX.toFixed(2) + ' mm';
+    kCalculatedWavelength.textContent = lambdaNm.toFixed(1) + ' nm';
+  }
+
+  // 初始化卡尺位置
+  function initCalipers() {
+    const w = pattern.clientWidth;
+    // 初始位置：左卡尺在1/4处，右卡尺在3/4处
+    caliper1.x = w * 0.25;
+    caliper2.x = w * 0.75;
+    caliper1.y = 0;
+    caliper2.y = 0;
+  }
+
+  // 重绘图像
+  function redraw() {
+    const { lambda, d, L, a } = params();
+    const color = wavelengthToColor(lambda);
+
+    // --- KPI 计算 ---
+    const fringeWidth = (lambda * L) / (d * 100);
+    kFringeWidth.textContent = fringeWidth.toFixed(2) + ' mm';
+
+    const maxX = VIEW_HALF_MM;
+    const theoreticalMaxOrder = Math.floor((d * maxX) / (lambda * L / 100));
+    const diffractionLimit = Math.floor(d / a);
+    const maxByDiff = Math.max(diffractionLimit - 1, 0);
+    const viewMaxOrder = Math.min(theoreticalMaxOrder, maxByDiff);
+
+    kMaxOrder.textContent = `${maxByDiff} (${viewMaxOrder})`;
+
+    // --- 绘制干涉图样 (pattern canvas) ---
+    const w = pattern.clientWidth;
+    const h = pattern.clientHeight;
+    pattern.width = w;
+    pattern.height = h;
+    patternCtx.clearRect(0, 0, w, h);
+    patternCtx.fillStyle = '#000';
+    patternCtx.fillRect(0, 0, w, h);
+
+    const patternHeight = h * 0.7;
+    const intensityHeight = h - patternHeight;
+
+    const imageData = patternCtx.createImageData(w, patternHeight);
+    const data = imageData.data;
+
+    for (let x = 0; x < w; x++) {
+      const screenX = pxToMm(x, pattern);
+      const intensityVal = calculateIntensity(screenX, lambda, d, L, a);
+      const rgb = color.match(/\d+/g).map(Number);
+
+      for (let y = 0; y < patternHeight; y++) {
+        const i = (y * w + x) * 4;
+        data[i] = rgb[0] * intensityVal;
+        data[i + 1] = rgb[1] * intensityVal;
+        data[i + 2] = rgb[2] * intensityVal;
+        data[i + 3] = 255;
+      }
+    }
+    patternCtx.putImageData(imageData, 0, 0);
+
+    // 绘制分隔线和下方小光强曲线
+    patternCtx.strokeStyle = 'rgba(255,255,255,0.3)';
+    patternCtx.beginPath();
+    patternCtx.moveTo(0, patternHeight);
+    patternCtx.lineTo(w, patternHeight);
+    patternCtx.stroke();
+
+    patternCtx.strokeStyle = 'rgba(255,255,255,0.8)';
+    patternCtx.beginPath();
+    for (let x = 0; x < w; x++) {
+      const screenX = pxToMm(x, pattern);
+      const intensityVal = calculateIntensity(screenX, lambda, d, L, a);
+      const y = patternHeight + intensityHeight - (intensityVal * intensityHeight * 0.9);
+      if (x === 0) {
+        patternCtx.moveTo(x, y);
+      } else {
+        patternCtx.lineTo(x, y);
+      }
+    }
+    patternCtx.stroke();
+
+    // 绘制卡尺（在最上层）
+    drawCalipers();
+
+    // --- 绘制单独的光强分布图 (intensity canvas) ---
+    const iw = intensity.clientWidth;
+    const ih = intensity.clientHeight;
+    intensity.width = iw;
+    intensity.height = ih;
+    intensityCtx.clearRect(0, 0, iw, ih);
+
+    intensityCtx.fillStyle = '#2a2a42';
+    intensityCtx.fillRect(0, 0, iw, ih);
+
+    // 绘制坐标轴
+    intensityCtx.strokeStyle = 'rgba(255,255,255,0.5)';
+    intensityCtx.beginPath();
+    intensityCtx.moveTo(0, ih - 30);
+    intensityCtx.lineTo(iw, ih - 30);
+    intensityCtx.stroke();
+
+    intensityCtx.beginPath();
+    intensityCtx.moveTo(iw / 2, 10);
+    intensityCtx.lineTo(iw / 2, ih - 20);
+    intensityCtx.stroke();
+
+    // 标记中心和刻度
+    intensityCtx.fillStyle = 'rgba(255,255,255,0.7)';
+    intensityCtx.font = '10px Arial';
+    intensityCtx.textAlign = 'center';
+    intensityCtx.fillText('0', iw / 2, ih - 15);
+
+    const mmPerTick = 2;
+    const maxMm = VIEW_HALF_MM;
+    for (let mm = -maxMm; mm <= maxMm; mm += mmPerTick) {
+      if (mm === 0) continue;
+
+      const x = mmToPx(mm, intensity);
+      intensityCtx.beginPath();
+      intensityCtx.moveTo(x, ih - 35);
+      intensityCtx.lineTo(x, ih - 25);
+      intensityCtx.stroke();
+
+      intensityCtx.fillText(mm, x, ih - 15);
+    }
+
+    // 绘制光强曲线
+    intensityCtx.strokeStyle = color;
+    intensityCtx.lineWidth = 2;
+    intensityCtx.beginPath();
+
+    let envelopePath = new Path2D();
+    let firstPoint = true;
+
+    for (let x = 0; x < iw; x++) {
+      const screenX = pxToMm(x, intensity);
+      const totalIntensity = calculateIntensity(screenX, lambda, d, L, a);
+      const y = ih - 30 - (totalIntensity * (ih - 40));
+
+      if (x === 0) {
+        intensityCtx.moveTo(x, y);
+      } else {
+        intensityCtx.lineTo(x, y);
+      }
+
+      // 计算单缝衍射包络线
+      if (showEnvelope.checked) {
+        const lambda_m = lambda * 1e-9;
+        const a_m = a * 1e-6;
+        const L_m = L * 1e-2;
+        const x_m = screenX * 1e-3;
+
+        const theta = Math.atan(x_m / L_m);
+        const sin_theta = Math.sin(theta);
+
+        const beta = (Math.PI * a_m * sin_theta) / lambda_m;
+        let diffraction = 1;
+        if (Math.abs(beta) > 1e-10) {
+          diffraction = Math.pow(Math.sin(beta) / beta, 2);
+        }
+
+        const envelopeY = ih - 30 - (diffraction * (ih - 40));
+
+        if (firstPoint) {
+          envelopePath.moveTo(x, envelopeY);
+          firstPoint = false;
+        } else {
+          envelopePath.lineTo(x, envelopeY);
+        }
+      }
+    }
+
+    intensityCtx.stroke(); // 绘制双缝干涉曲线
+
+    // 绘制单缝衍射包络线
+    if (showEnvelope.checked) {
+      intensityCtx.strokeStyle = 'rgba(255,255,255,0.5)';
+      intensityCtx.lineWidth = 1.5;
+      intensityCtx.setLineDash([5, 3]);
+      intensityCtx.stroke(envelopePath);
+      intensityCtx.setLineDash([]);
+    }
+
+    // 显示/隐藏公式部分
+    formulaSection.style.display = showFormula.checked ? 'block' : 'none';
+  }
+
+  // 卡尺拖拽事件
+  function initCaliperEvents() {
+    // 鼠标按下：判断是否点击到卡尺
+    pattern.addEventListener('mousedown', (event) => {
+      const rect = pattern.getBoundingClientRect();
+      const mouseX = event.clientX - rect.left;
+      
+      // 检测是否点击左卡尺（5px范围内）
+      if (Math.abs(mouseX - caliper1.x) < 8) {
+        isDragging = 'caliper1';
+        pattern.style.cursor = 'grabbing';
+      }
+      // 检测是否点击右卡尺（5px范围内）
+      else if (Math.abs(mouseX - caliper2.x) < 8) {
+        isDragging = 'caliper2';
+        pattern.style.cursor = 'grabbing';
+      }
+    });
+
+    // 鼠标移动：拖动卡尺
+    pattern.addEventListener('mousemove', (event) => {
+      if (!isDragging) return;
+
+      const rect = pattern.getBoundingClientRect();
+      let mouseX = event.clientX - rect.left;
+      const w = pattern.width;
+
+      // 限制卡尺在画布范围内
+      mouseX = Math.max(10, Math.min(w - 10, mouseX));
+
+      // 更新卡尺位置
+      if (isDragging === 'caliper1') {
+        caliper1.x = mouseX;
+      } else if (isDragging === 'caliper2') {
+        caliper2.x = mouseX;
+      }
+
+      // 重新绘制
+      redraw();
+    });
+
+    // 鼠标松开：停止拖动
+    pattern.addEventListener('mouseup', () => {
+      if (isDragging) {
+        isDragging = null;
+        pattern.style.cursor = 'crosshair';
+      }
+    });
+
+    // 鼠标离开画布：停止拖动
+    pattern.addEventListener('mouseleave', () => {
+      if (isDragging) {
+        isDragging = null;
+        pattern.style.cursor = 'crosshair';
+      }
+    });
+  }
+
+  // 复位按钮
+  resetBtn.addEventListener('click', () => {
+    wavelength.value = wavelengthN.value = 550;
+    slitDistance.value = slitDistanceN.value = 10;
+    screenDistance.value = screenDistanceN.value = 100;
+    slitWidth.value = slitWidthN.value = 2;
+    showFormula.checked = true;
+    showEnvelope.checked = true;
+    
+    // 复位卡尺位置
+    initCalipers();
+    
+    redraw();
+  });
+
+  // 显示/隐藏公式和包络线
+  showFormula.addEventListener('change', redraw);
+  showEnvelope.addEventListener('change', redraw);
+
+  // 窗口大小变化时重绘
+  window.addEventListener('resize', () => {
+    initCalipers();
+    redraw();
+  });
+
+  // 初始绘制
+  document.addEventListener('DOMContentLoaded', () => {
+    // 确保canvas尺寸正确初始化
+    pattern.width = pattern.clientWidth;
+    pattern.height = pattern.clientHeight;
+    intensity.width = intensity.clientWidth;
+    intensity.height = intensity.clientHeight;
+    
+    initCalipers();
+    initCaliperEvents();
+    redraw();
+  });
+</script>
+
+</body></html>
