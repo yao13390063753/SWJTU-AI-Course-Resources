@@ -1,0 +1,199 @@
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Project qsf for yqh5407_6_1
+#
+# -------------------------------------------------------------------------- #
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE30F19A7
+set_global_assignment -name TOP_LEVEL_ENTITY yqh5407_6_1
+
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 18.1.0
+set_global_assignment -name LAST_QUARTUS_VERSION "18.1.0 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 256
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP "-40"
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 125
+
+set_global_assignment -name DEVICE_FILTER_PACKAGE FBGA
+set_global_assignment -name DEVICE_FILTER_PIN_COUNT 324
+set_global_assignment -name DEVICE_FILTER_SPEED_GRADE 7
+
+# -------------------------------------------------------------------------- #
+# Verilog source files
+# -------------------------------------------------------------------------- #
+
+set_global_assignment -name VERILOG_FILE alu8.v
+set_global_assignment -name VERILOG_FILE temp_ab.v
+set_global_assignment -name VERILOG_FILE reg_group.v
+set_global_assignment -name VERILOG_FILE seg_decoder.v
+set_global_assignment -name VERILOG_FILE seg_scan.v
+set_global_assignment -name VERILOG_FILE yqh5407_6_1.v
+
+# -------------------------------------------------------------------------- #
+# Clock and reset
+# -------------------------------------------------------------------------- #
+
+set_location_assignment PIN_N1 -to gclk
+set_location_assignment PIN_V3 -to rst_n
+
+# -------------------------------------------------------------------------- #
+# Data input: K0 ~ K7
+# -------------------------------------------------------------------------- #
+
+set_location_assignment PIN_M5 -to Data[7]
+set_location_assignment PIN_M3 -to Data[6]
+set_location_assignment PIN_L5 -to Data[5]
+set_location_assignment PIN_L3 -to Data[4]
+set_location_assignment PIN_L4 -to Data[3]
+set_location_assignment PIN_K5 -to Data[2]
+set_location_assignment PIN_H6 -to Data[1]
+set_location_assignment PIN_V14 -to Data[0]
+
+# -------------------------------------------------------------------------- #
+# ALU control: K8 ~ K10
+# -------------------------------------------------------------------------- #
+set_location_assignment PIN_U14 -to ALU_Sel[2]
+set_location_assignment PIN_V13 -to ALU_Sel[1]
+set_location_assignment PIN_U13 -to ALU_Sel[0]
+
+# -------------------------------------------------------------------------- #
+# Sout control: K11
+# -------------------------------------------------------------------------- #
+
+set_location_assignment PIN_V12 -to Sout
+
+# -------------------------------------------------------------------------- #
+# Push buttons: S0 ~ S10
+# -------------------------------------------------------------------------- #
+
+set_location_assignment PIN_F18 -to Wt
+set_location_assignment PIN_F17 -to Sel
+set_location_assignment PIN_N17 -to Sin
+set_location_assignment PIN_N18 -to WrEn
+set_location_assignment PIN_U12 -to WrPC
+
+set_location_assignment PIN_V11 -to RS[0]
+set_location_assignment PIN_U6 -to RS[1]
+
+set_location_assignment PIN_V5 -to WrReg[0]
+set_location_assignment PIN_U5 -to WrReg[1]
+
+set_location_assignment PIN_V4 -to Disp_Reg_Sel[0]
+set_location_assignment PIN_U4 -to Disp_Reg_Sel[1]
+
+# -------------------------------------------------------------------------- #
+# LED output: show ALU result
+# -------------------------------------------------------------------------- #
+
+set_location_assignment PIN_U3 -to led[0]
+set_location_assignment PIN_V8 -to led[1]
+set_location_assignment PIN_U8 -to led[2]
+set_location_assignment PIN_V7 -to led[3]
+set_location_assignment PIN_U7 -to led[4]
+set_location_assignment PIN_V6 -to led[5]
+set_location_assignment PIN_V2 -to led[6]
+set_location_assignment PIN_U2 -to led[7]
+
+set_location_assignment PIN_U1 -to Cout
+
+# -------------------------------------------------------------------------- #
+# Seven segment display
+# seg[0] = A
+# seg[1] = B
+# seg[2] = C
+# seg[3] = D
+# seg[4] = E
+# seg[5] = F
+# seg[6] = G
+# seg[7] = DP
+# -------------------------------------------------------------------------- #
+
+set_location_assignment PIN_B17 -to seg[0]
+set_location_assignment PIN_R11 -to seg[1]
+set_location_assignment PIN_P10 -to seg[2]
+set_location_assignment PIN_P9 -to seg[3]
+set_location_assignment PIN_P8 -to seg[4]
+set_location_assignment PIN_T8 -to seg[5]
+set_location_assignment PIN_R8 -to seg[6]
+set_location_assignment PIN_P7 -to seg[7]
+
+# -------------------------------------------------------------------------- #
+# Seven segment digit select
+# -------------------------------------------------------------------------- #
+
+set_location_assignment PIN_A17 -to sel[0]
+set_location_assignment PIN_B16 -to sel[1]
+set_location_assignment PIN_A16 -to sel[2]
+
+# -------------------------------------------------------------------------- #
+# IO standard
+# -------------------------------------------------------------------------- #
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to gclk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rst_n
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Data[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Data[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Data[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Data[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Data[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Data[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Data[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Data[7]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ALU_Sel[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ALU_Sel[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ALU_Sel[2]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Sout
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Wt
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Sel
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Sin
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to WrEn
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to WrPC
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to RS[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to RS[1]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to WrReg[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to WrReg[1]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Disp_Reg_Sel[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Disp_Reg_Sel[1]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led[7]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Cout
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[7]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sel[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sel[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sel[2]
+
+# -------------------------------------------------------------------------- #
+# Partition
+# -------------------------------------------------------------------------- #
+
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
