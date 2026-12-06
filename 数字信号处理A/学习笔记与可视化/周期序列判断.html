@@ -1,0 +1,77 @@
+<html style="margin:0;padding:0;">
+<div style="background-color:transparent;box-sizing:border-box;font-family:'Roboto','PingFang SC','Segoe UI',Arial,sans-serif;color:#1A1B1C;max-width:920px;margin:0 auto;">
+
+  <div style="padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(155,187,244,0.18),rgba(155,187,244,0.32));border:1px solid rgba(0,0,0,0.08);box-sizing:border-box;">
+    <div style="font-size:15px;font-weight:600;">周期序列判断（PPT 第18~20页）</div>
+    <div style="font-size:12.5px;color:#4A4F58;margin-top:4px;line-height:1.5;">正弦序列 x(n)=A·sin(ωn+φ) 是否周期，只取决于数字域频率 ω。核心条件：存在正整数 N、k 使 ωN=2kπ。</div>
+  </div>
+
+  <!-- 推导条 -->
+  <div style="margin-top:12px;padding:12px 14px;background:rgba(0,0,0,0.025);border:1px solid rgba(0,0,0,0.08);border-radius:14px;box-sizing:border-box;">
+    <div style="font-size:13px;font-weight:600;margin-bottom:6px;">推导（PPT 第18页）</div>
+    <div style="font-size:13px;line-height:1.9;color:#2A2D33;">
+      x(n+N) = A·sin[ω(n+N)+φ] = A·sin(ωn+φ + <b>ωN</b>)<br>
+      令其 = x(n)，需 <b>ωN = 2kπ</b>（k 为整数），即 <b>N = 2kπ/ω</b>，N 必须是正整数，取使 N 最小的 k。
+    </div>
+  </div>
+
+  <!-- 判断流程 -->
+  <svg viewBox="0 0 900 230" style="width:100%;height:auto;display:block;margin-top:12px;box-sizing:border-box;" xmlns="http://www.w3.org/2000/svg">
+    <g font-family="'PingFang SC','Segoe UI',Arial,sans-serif">
+      <!-- 起点 -->
+      <rect x="350" y="8" width="200" height="40" rx="10" fill="rgba(155,187,244,0.45)" stroke="rgba(0,0,0,0.15)"/>
+      <text x="450" y="33" text-anchor="middle" font-size="13" fill="#1A1B1C">给定 ω，计算 2π/ω</text>
+      <line x1="450" y1="48" x2="450" y2="68" stroke="#6B7280" stroke-width="1.5"/>
+
+      <!-- 三分支节点 -->
+      <rect x="20" y="72" width="260" height="46" rx="10" fill="rgba(162,221,170,0.25)" stroke="rgba(0,0,0,0.12)"/>
+      <text x="150" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1B1C">① 2π/ω 是整数</text>
+      <text x="150" y="110" text-anchor="middle" font-size="12" fill="#4A4F58">取 k=1，周期 N=2π/ω</text>
+
+      <rect x="320" y="72" width="260" height="46" rx="10" fill="rgba(162,221,170,0.25)" stroke="rgba(0,0,0,0.12)"/>
+      <text x="450" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1B1C">② 2π/ω 是有理数（非整数）</text>
+      <text x="450" y="110" text-anchor="middle" font-size="12" fill="#4A4F58">仍周期，N &gt; 2π/ω</text>
+
+      <rect x="620" y="72" width="260" height="46" rx="10" fill="rgba(234,102,104,0.15)" stroke="rgba(0,0,0,0.12)"/>
+      <text x="750" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1B1C">③ 2π/ω 是无理数</text>
+      <text x="750" y="110" text-anchor="middle" font-size="12" fill="#4A4F58">非周期序列</text>
+
+      <!-- 分支连线 -->
+      <line x1="450" y1="68" x2="150" y2="72" stroke="#6B7280" stroke-width="1.2"/>
+      <line x1="450" y1="68" x2="450" y2="72" stroke="#6B7280" stroke-width="1.2"/>
+      <line x1="450" y1="68" x2="750" y2="72" stroke="#6B7280" stroke-width="1.2"/>
+
+      <!-- 实例行 -->
+      <rect x="20" y="138" width="260" height="76" rx="10" fill="rgba(0,0,0,0.025)" stroke="rgba(0,0,0,0.08)"/>
+      <text x="150" y="158" text-anchor="middle" font-size="12" font-weight="600" fill="#1A1B1C">例：ω=π/4</text>
+      <text x="150" y="176" text-anchor="middle" font-size="12" fill="#4A4F58">2π/ω = 8（整数）</text>
+      <text x="150" y="194" text-anchor="middle" font-size="12" fill="#4A4F58">周期 N = 8</text>
+      <text x="150" y="210" text-anchor="middle" font-size="11" fill="#6B7280">每 8 个采样点重复一次</text>
+
+      <rect x="320" y="138" width="260" height="76" rx="10" fill="rgba(0,0,0,0.025)" stroke="rgba(0,0,0,0.08)"/>
+      <text x="450" y="158" text-anchor="middle" font-size="12" font-weight="600" fill="#1A1B1C">例：ω=4π/5</text>
+      <text x="450" y="176" text-anchor="middle" font-size="12" fill="#4A4F58">2π/ω = 5/2（有理数）</text>
+      <text x="450" y="194" text-anchor="middle" font-size="12" fill="#4A4F58">取 k=2，N = 5</text>
+      <text x="450" y="210" text-anchor="middle" font-size="11" fill="#6B7280">N=5 &gt; 2π/ω=2.5</text>
+
+      <rect x="620" y="138" width="260" height="76" rx="10" fill="rgba(0,0,0,0.025)" stroke="rgba(0,0,0,0.08)"/>
+      <text x="750" y="158" text-anchor="middle" font-size="12" font-weight="600" fill="#1A1B1C">例：ω=π/√2</text>
+      <text x="750" y="176" text-anchor="middle" font-size="12" fill="#4A4F58">2π/ω = 2√2（无理数）</text>
+      <text x="750" y="194" text-anchor="middle" font-size="12" fill="#4A4F58">无整数 k 使 N 为整数</text>
+      <text x="750" y="210" text-anchor="middle" font-size="11" fill="#6B7280">采样点永远对不齐</text>
+    </g>
+  </svg>
+
+  <!-- 辨析条 -->
+  <div style="margin-top:12px;padding:12px 14px;background:rgba(234,102,104,0.08);border:1px solid rgba(234,102,104,0.25);border-radius:14px;box-sizing:border-box;">
+    <div style="font-size:13px;font-weight:600;color:#B3403F;">易混淆辨析（PPT 第17页 vs 第18~20页）</div>
+    <div style="font-size:12.5px;line-height:1.8;color:#2A2D33;margin-top:6px;">
+      <b>① 频率的周期性</b>：复指数 e<sup>jωn</sup> 对 ω 以 2π 为周期——e<sup>j(ω+2π)n</sup>=e<sup>jωn</sup>，所以数字频率只需研究 [-π,π] 或 [0,2π]。<br>
+      <b>② 序列的周期性</b>：x(n) 对 n 以 N 为周期——x(n+N)=x(n)，要求 N 是正整数。<br>
+      ① 是"频率轴上的重复"，② 是"时间轴上的重复"，两者不是一回事，不要混为一谈。
+    </div>
+  </div>
+
+  <div style="font-size:11px;color:#6B7280;margin-top:10px;line-height:1.5;">依据：第1章课件第16~20页（正弦序列、复指数序列、周期序列）。</div>
+</div>
+</html>

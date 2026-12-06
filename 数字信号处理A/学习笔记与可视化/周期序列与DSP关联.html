@@ -1,0 +1,58 @@
+<html style="margin:0;padding:0;">
+<div style="background-color:transparent;box-sizing:border-box;font-family:'Roboto','PingFang SC','Segoe UI',Arial,sans-serif;color:#1A1B1C;max-width:920px;margin:0 auto;">
+
+  <div style="padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(155,187,244,0.18),rgba(155,187,244,0.32));border:1px solid rgba(0,0,0,0.08);box-sizing:border-box;">
+    <div style="font-size:15px;font-weight:600;">周期序列在数字信号处理中的位置</div>
+    <div style="font-size:12.5px;color:#4A4F58;margin-top:4px;line-height:1.5;">核心思想：一个域的离散化，必然造成另一个域的周期化。周期序列是"时域周期 → 频域离散"这一支的起点。</div>
+  </div>
+
+  <svg viewBox="0 0 900 360" style="width:100%;height:auto;display:block;margin-top:12px;box-sizing:border-box;" xmlns="http://www.w3.org/2000/svg">
+    <g font-family="'PingFang SC','Segoe UI',Arial,sans-serif">
+      <!-- 中心 -->
+      <rect x="350" y="150" width="200" height="60" rx="14" fill="rgba(155,187,244,0.55)" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>
+      <text x="450" y="178" text-anchor="middle" font-size="14" font-weight="600" fill="#1A1B1C">周期序列</text>
+      <text x="450" y="198" text-anchor="middle" font-size="12" fill="#2A2D33">x(n+N)=x(n)</text>
+
+      <!-- 上：对偶原理 -->
+      <line x1="450" y1="150" x2="450" y2="70" stroke="#6B7280" stroke-width="1.5"/>
+      <rect x="300" y="18" width="300" height="52" rx="10" fill="rgba(228,212,143,0.25)" stroke="rgba(0,0,0,0.12)"/>
+      <text x="450" y="40" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1B1C">对偶原理（DSP 核心思想）</text>
+      <text x="450" y="58" text-anchor="middle" font-size="12" fill="#4A4F58">时域周期 ⇄ 频域离散；时域离散 ⇄ 频域周期</text>
+
+      <!-- 左上：DFT/DFS -->
+      <line x1="350" y1="170" x2="180" y2="110" stroke="#6B7280" stroke-width="1.5"/>
+      <rect x="20" y="70" width="240" height="80" rx="10" fill="rgba(162,221,170,0.2)" stroke="rgba(0,0,0,0.12)"/>
+      <text x="140" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1B1C">第3章 DFT / DFS</text>
+      <text x="140" y="112" text-anchor="middle" font-size="12" fill="#4A4F58">DFS 定义在周期序列上</text>
+      <text x="140" y="130" text-anchor="middle" font-size="12" fill="#4A4F58">DFT 隐含周期性</text>
+      <text x="140" y="146" text-anchor="middle" font-size="11.5" fill="#6B7280">循环移位、循环卷积的基础</text>
+
+      <!-- 左下：采样频谱 -->
+      <line x1="350" y1="190" x2="180" y2="260" stroke="#6B7280" stroke-width="1.5"/>
+      <rect x="20" y="240" width="240" height="80" rx="10" fill="rgba(162,221,170,0.2)" stroke="rgba(0,0,0,0.12)"/>
+      <text x="140" y="262" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1B1C">第1.5 / 2章 采样与频谱</text>
+      <text x="140" y="282" text-anchor="middle" font-size="12" fill="#4A4F58">采样后频谱以 Ωs 周期延拓</text>
+      <text x="140" y="300" text-anchor="middle" font-size="12" fill="#4A4F58">折叠频率 Fs/2、混叠</text>
+      <text x="140" y="316" text-anchor="middle" font-size="11.5" fill="#6B7280">同一对偶原理的另一面</text>
+
+      <!-- 右上：数字频率/滤波器 -->
+      <line x1="550" y1="170" x2="720" y2="110" stroke="#6B7280" stroke-width="1.5"/>
+      <rect x="640" y="70" width="240" height="80" rx="10" fill="rgba(162,221,170,0.2)" stroke="rgba(0,0,0,0.12)"/>
+      <text x="760" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1B1C">第6/7章 滤波器设计</text>
+      <text x="760" y="112" text-anchor="middle" font-size="12" fill="#4A4F58">H(e^jω) 以 2π 为周期</text>
+      <text x="760" y="130" text-anchor="middle" font-size="12" fill="#4A4F58">设计只看 [-π,π] 一个周期</text>
+      <text x="760" y="146" text-anchor="middle" font-size="11.5" fill="#6B7280">数字频率周期性的直接应用</text>
+
+      <!-- 右下：频谱分析 -->
+      <line x1="550" y1="190" x2="720" y2="260" stroke="#6B7280" stroke-width="1.5"/>
+      <rect x="640" y="240" width="240" height="80" rx="10" fill="rgba(234,102,104,0.12)" stroke="rgba(0,0,0,0.12)"/>
+      <text x="760" y="262" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1B1C">第3.4节 频谱分析</text>
+      <text x="760" y="282" text-anchor="middle" font-size="12" fill="#4A4F58">周期信号 → 离散谱线</text>
+      <text x="760" y="300" text-anchor="middle" font-size="12" fill="#4A4F58">非周期截断 → 频谱泄漏</text>
+      <text x="760" y="316" text-anchor="middle" font-size="11.5" fill="#6B7280">决定 DFT 能否精确分析</text>
+    </g>
+  </svg>
+
+  <div style="font-size:11px;color:#6B7280;margin-top:8px;line-height:1.5;">关联依据：第1章课件第16~20页，以及课程复习要点中第2、3、6、7章的相关考点。</div>
+</div>
+</html>

@@ -1,0 +1,40 @@
+
+USE DBLab_Check;
+GO
+
+-- 1. 添加测试员工
+IF NOT EXISTS (SELECT 1 FROM person WHERE P_no = '000001')
+INSERT INTO person
+VALUES ('000001', 'TEST01', N'男',
+        '19800101', '20050311', 'TEST', NULL);
+
+IF NOT EXISTS (SELECT 1 FROM person WHERE P_no = '000003')
+INSERT INTO person
+VALUES ('000003', 'TEST03', N'男',
+        '19820101', '20060101', 'TEST', NULL);
+
+IF NOT EXISTS (SELECT 1 FROM person WHERE P_no = '000010')
+INSERT INTO person
+VALUES ('000010', 'TEST10', N'男',
+        '19850101', '20100101', 'TEST', NULL);
+
+-- 2. 添加测试顾客
+IF NOT EXISTS (SELECT 1 FROM customer WHERE Cust_no = '000009')
+INSERT INTO customer
+VALUES ('000009', 'TESTC9', N'女',
+        '19880101', 'Beijing', 1.00);
+
+-- 3. 添加测试工资
+IF NOT EXISTS (SELECT 1 FROM salary WHERE P_no = '000001')
+INSERT INTO salary (P_no, Base, Bonus)
+VALUES ('000001', 3000, 100);
+
+-- 4. 添加测试订单
+IF NOT EXISTS (SELECT 1 FROM orderdetail WHERE Order_no = 'AS0058')
+INSERT INTO orderdetail
+VALUES ('AS0058', '000009', '000003', 2000, '20261001');
+
+IF NOT EXISTS (SELECT 1 FROM orderdetail WHERE Order_no = 'AB0002')
+INSERT INTO orderdetail
+VALUES ('AB0002', '000009', '000001', 1500, '20261002');
+GO

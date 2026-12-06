@@ -1,0 +1,27 @@
+
+USE DBLab_Check;
+GO
+
+
+ALTER TABLE orderdetail
+ADD CONSTRAINT person_contr
+FOREIGN KEY (P_no)
+REFERENCES person(P_no)
+ON DELETE NO ACTION
+ON UPDATE CASCADE;
+GO
+
+ALTER TABLE orderdetail
+ADD CONSTRAINT customer_contr
+FOREIGN KEY (Cust_no)
+REFERENCES customer(Cust_no)
+ON DELETE NO ACTION
+ON UPDATE CASCADE;
+GO
+
+
+ALTER TABLE salary
+ADD CONSTRAINT FK_salary_person
+FOREIGN KEY (P_no)
+REFERENCES person(P_no);
+GO

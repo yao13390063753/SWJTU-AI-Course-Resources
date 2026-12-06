@@ -1,0 +1,118 @@
+# =====================================================
+# yqh5407_8 Pin Assignment
+# FPGA: EP4CE30F19A7
+# =====================================================
+
+set_global_assignment -name TOP_LEVEL_ENTITY yqh5407_8
+
+# =========================
+# Clock
+# =========================
+set_location_assignment PIN_N1 -to gclk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to gclk
+
+# =========================
+# Keys
+# rst_n      : S11
+# key_step_n : S0
+# key_load_n : S1
+# =========================
+set_location_assignment PIN_V3 -to rst_n
+set_location_assignment PIN_F18 -to key_step_n
+set_location_assignment PIN_F17 -to key_load_n
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rst_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to key_step_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to key_load_n
+
+# =========================
+# Switches K0~K11
+#
+# k[0]~k[7]   : 写入数据
+#               K0 是最高位，K7 是最低位
+#
+# k[8]~k[9]   : 写入寄存器选择
+#               K8 是高位，K9 是低位
+#
+# k[10]~k[11] : 显示寄存器选择
+#               K10 是高位，K11 是低位
+# =========================
+set_location_assignment PIN_M5 -to k[0]
+set_location_assignment PIN_M3 -to k[1]
+set_location_assignment PIN_L5 -to k[2]
+set_location_assignment PIN_L3 -to k[3]
+set_location_assignment PIN_L4 -to k[4]
+set_location_assignment PIN_K5 -to k[5]
+set_location_assignment PIN_H6 -to k[6]
+set_location_assignment PIN_V14 -to k[7]
+set_location_assignment PIN_U14 -to k[8]
+set_location_assignment PIN_V13 -to k[9]
+set_location_assignment PIN_U13 -to k[10]
+set_location_assignment PIN_V12 -to k[11]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to k[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to k[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to k[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to k[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to k[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to k[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to k[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to k[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to k[8]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to k[9]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to k[10]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to k[11]
+
+# =========================
+# Seven-segment display
+# seg[0] = A
+# seg[1] = B
+# seg[2] = C
+# seg[3] = D
+# seg[4] = E
+# seg[5] = F
+# seg[6] = G
+# seg[7] = DP
+# =========================
+set_location_assignment PIN_B17 -to seg[0]
+set_location_assignment PIN_R11 -to seg[1]
+set_location_assignment PIN_P10 -to seg[2]
+set_location_assignment PIN_P9 -to seg[3]
+set_location_assignment PIN_P8 -to seg[4]
+set_location_assignment PIN_T8 -to seg[5]
+set_location_assignment PIN_R8 -to seg[6]
+set_location_assignment PIN_P7 -to seg[7]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg[7]
+
+# =========================
+# Seven-segment digit select
+# =========================
+set_location_assignment PIN_A17 -to sel[0]
+set_location_assignment PIN_B16 -to sel[1]
+set_location_assignment PIN_A16 -to sel[2]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sel[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sel[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sel[2]
+
+# =========================
+# Recommended unused pins setting
+# =========================
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS OUTPUT DRIVING GROUND"
+set_global_assignment -name DEVICE EP4CE30F19A7
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name LAST_QUARTUS_VERSION "18.1.0 Lite Edition"
+set_global_assignment -name VERILOG_FILE inst_rom.v
+set_global_assignment -name VERILOG_FILE tb_yqh5407_8.v

@@ -1,0 +1,109 @@
+<html style="margin:0;padding:0;">
+<div style="background-color:transparent;box-sizing:border-box;font-family:'Roboto','PingFang SC','Segoe UI',Arial,sans-serif;color:#1A1B1C;--accent:#9BBBF4;max-width:960px;margin:0 auto;">
+
+  <!-- 标题 -->
+  <div style="padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(155,187,244,0.18),rgba(155,187,244,0.32));border:1px solid rgba(0,0,0,0.08);box-sizing:border-box;">
+    <div style="font-size:16px;font-weight:600;">第1章 时域离散信号和时域离散系统</div>
+    <div style="font-size:12.5px;color:#4A4F58;margin-top:4px;line-height:1.5;">主线：模拟信号 → 采样 → 序列 x(n) → 线性时不变系统 → 输出 y(n)。本章是全书时域基础，重点在信号描述、系统性质判断、卷积与采样定理。</div>
+  </div>
+
+  <!-- 主线流程 -->
+  <svg viewBox="0 0 900 74" style="width:100%;height:auto;display:block;margin:14px 0 2px;box-sizing:border-box;" xmlns="http://www.w3.org/2000/svg">
+    <g font-family="'PingFang SC','Segoe UI',Arial,sans-serif">
+      <rect x="6" y="18" width="150" height="38" rx="10" fill="rgba(155,187,244,0.25)" stroke="rgba(0,0,0,0.15)"/>
+      <text x="81" y="41" text-anchor="middle" font-size="13" fill="#1A1B1C">模拟信号 xa(t)</text>
+      <line x1="158" y1="37" x2="196" y2="37" stroke="#6B7280" stroke-width="1.5"/>
+      <polygon points="196,37 188,32.5 188,41.5" fill="#6B7280"/>
+      <text x="177" y="26" text-anchor="middle" font-size="11" fill="#6B7280">1.5 采样</text>
+
+      <rect x="200" y="18" width="150" height="38" rx="10" fill="rgba(155,187,244,0.45)" stroke="rgba(0,0,0,0.15)"/>
+      <text x="275" y="41" text-anchor="middle" font-size="13" fill="#1A1B1C">序列 x(n)（1.2）</text>
+      <line x1="352" y1="37" x2="390" y2="37" stroke="#6B7280" stroke-width="1.5"/>
+      <polygon points="390,37 382,32.5 382,41.5" fill="#6B7280"/>
+      <text x="371" y="26" text-anchor="middle" font-size="11" fill="#6B7280">1.3 系统</text>
+
+      <rect x="394" y="18" width="160" height="38" rx="10" fill="rgba(155,187,244,0.45)" stroke="rgba(0,0,0,0.15)"/>
+      <text x="474" y="41" text-anchor="middle" font-size="13" fill="#1A1B1C">y(n)=x(n)∗h(n)</text>
+      <line x1="556" y1="37" x2="594" y2="37" stroke="#6B7280" stroke-width="1.5"/>
+      <polygon points="594,37 586,32.5 586,41.5" fill="#6B7280"/>
+      <text x="575" y="26" text-anchor="middle" font-size="11" fill="#6B7280">1.4 描述</text>
+
+      <rect x="598" y="18" width="160" height="38" rx="10" fill="rgba(155,187,244,0.25)" stroke="rgba(0,0,0,0.15)"/>
+      <text x="678" y="41" text-anchor="middle" font-size="13" fill="#1A1B1C">差分方程（黑箱）</text>
+
+      <rect x="776" y="14" width="118" height="46" rx="10" fill="rgba(234,102,104,0.12)" stroke="rgba(0,0,0,0.12)"/>
+      <text x="835" y="33" text-anchor="middle" font-size="12" fill="#B3403F">1.6 Matlab</text>
+      <text x="835" y="50" text-anchor="middle" font-size="11" fill="#6B7280">stem/conv/filter</text>
+    </g>
+  </svg>
+
+  <!-- 章节卡片网格 -->
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;box-sizing:border-box;">
+
+    <!-- 1.1 引言 -->
+    <div style="flex:1 1 280px;min-width:0;padding:12px 14px;background:rgba(0,0,0,0.025);border:1px solid rgba(0,0,0,0.08);border-radius:14px;box-sizing:border-box;">
+      <div style="font-size:13.5px;font-weight:600;">1.1 引言 · 分类</div>
+      <div style="font-size:12.5px;color:#4A4F58;line-height:1.7;margin-top:6px;">
+        信号：<b>模拟</b>（时域连续）/ <b>时域离散</b>（时间离散、幅度连续，来自采样）/ <b>数字</b>（时间与幅度均离散）<br>
+        系统：模拟 / 时域离散 / 数字 / 混合
+      </div>
+    </div>
+
+    <!-- 1.2 序列 -->
+    <div style="flex:1 1 280px;min-width:0;padding:12px 14px;background:rgba(155,187,244,0.12);border:1px solid rgba(0,0,0,0.08);border-radius:14px;box-sizing:border-box;">
+      <div style="font-size:13.5px;font-weight:600;">1.2 时域离散信号（序列）</div>
+      <div style="font-size:12.5px;color:#4A4F58;line-height:1.7;margin-top:6px;">
+        典型序列：δ(n)、u(n)、R<sub>N</sub>(n)、a<sup>n</sup>、sin(ωn+φ)、e<sup>jωn</sup><br>
+        运算：和/积/移位/标乘/翻转/累加/差分/能量/卷积和<br>
+        <span style="background:rgba(234,102,104,0.14);padding:1px 6px;border-radius:6px;font-weight:600;color:#B3403F;">★ 数字域频率 ω = ΩT = Ω/Fs</span><br>
+        <span style="background:rgba(234,102,104,0.14);padding:1px 6px;border-radius:6px;font-weight:600;color:#B3403F;">★ 周期性：ωN=2kπ 时周期 N=2kπ/ω</span>
+      </div>
+    </div>
+
+    <!-- 1.3 LTI系统 -->
+    <div style="flex:1 1 280px;min-width:0;padding:12px 14px;background:rgba(155,187,244,0.12);border:1px solid rgba(0,0,0,0.08);border-radius:14px;box-sizing:border-box;">
+      <div style="font-size:13.5px;font-weight:600;">1.3 时域离散系统（重点）</div>
+      <div style="font-size:12.5px;color:#4A4F58;line-height:1.7;margin-top:6px;">
+        线性：可加性 + 齐次性（叠加原理）<br>
+        时不变：输出随输入整体平移<br>
+        <span style="background:rgba(234,102,104,0.14);padding:1px 6px;border-radius:6px;font-weight:600;color:#B3403F;">★ I/O关系 y(n)=x(n)∗h(n)</span><br>
+        卷积性质：交换 / 结合 / 分配律<br>
+        <span style="background:rgba(234,102,104,0.14);padding:1px 6px;border-radius:6px;font-weight:600;color:#B3403F;">★ 因果：h(n)=0（n&lt;0）；稳定：∑|h(n)|&lt;∞</span>
+      </div>
+    </div>
+
+    <!-- 1.4 差分方程 -->
+    <div style="flex:1 1 280px;min-width:0;padding:12px 14px;background:rgba(0,0,0,0.025);border:1px solid rgba(0,0,0,0.08);border-radius:14px;box-sizing:border-box;">
+      <div style="font-size:13.5px;font-weight:600;">1.4 线性常系数差分方程</div>
+      <div style="font-size:12.5px;color:#4A4F58;line-height:1.7;margin-top:6px;">
+        输入输出描述法：把系统当黑箱，只描述输入输出关系<br>
+        求解三法：<b>经典法</b>（齐次解+特解）、<b>递推法</b>（适合计算机）、<b>Z变换法</b>（第2章）
+      </div>
+    </div>
+
+    <!-- 1.5 采样定理 -->
+    <div style="flex:1 1 280px;min-width:0;padding:12px 14px;background:rgba(155,187,244,0.12);border:1px solid rgba(0,0,0,0.08);border-radius:14px;box-sizing:border-box;">
+      <div style="font-size:13.5px;font-weight:600;">1.5 模拟信号数字处理（重点）</div>
+      <div style="font-size:12.5px;color:#4A4F58;line-height:1.7;margin-top:6px;">
+        <span style="background:rgba(234,102,104,0.14);padding:1px 6px;border-radius:6px;font-weight:600;color:#B3403F;">★ 采样定理：fs ≥ 2fmax</span><br>
+        折叠频率 Fs/2；超过则频谱混叠<br>
+        A/D：采样 + 量化编码<br>
+        D/A：解码 + 零阶保持 + 平滑滤波（预滤波/平滑滤波的作用）
+      </div>
+    </div>
+
+    <!-- 1.6 Matlab -->
+    <div style="flex:1 1 280px;min-width:0;padding:12px 14px;background:rgba(0,0,0,0.025);border:1px solid rgba(0,0,0,0.08);border-radius:14px;box-sizing:border-box;">
+      <div style="font-size:13.5px;font-weight:600;">1.6 Matlab 实现</div>
+      <div style="font-size:12.5px;color:#4A4F58;line-height:1.7;margin-top:6px;">
+        序列生成：stem 画图（δ、u、矩形、指数、正弦、复指数）<br>
+        运算：fliplr 翻转、sum(abs(x).^2) 能量、conv 卷积<br>
+        差分方程：y = filter(b, a, x)
+      </div>
+    </div>
+
+  </div>
+
+  <div style="font-size:11px;color:#6B7280;margin-top:10px;line-height:1.5;">内容依据：第1章课件（116页）与《数字信号处理A》课程复习要点。红色 ★ 为复习要点标注的重点考点。</div>
+</div>
+</html>

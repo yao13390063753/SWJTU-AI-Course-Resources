@@ -1,0 +1,586 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 2018  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details.
+*/
+(header "graphic" (version "1.4"))
+(pin
+	(input)
+	(rect 320 720 488 736)
+	(text "INPUT" (rect 125 0 167 15)(font "Arial" (font_size 6)))
+	(text "a1" (rect 5 0 23 16)(font "Arial" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 157 22)(font "Arial" (font_size 6)))
+)
+(pin
+	(input)
+	(rect 320 648 488 664)
+	(text "INPUT" (rect 125 0 167 15)(font "Arial" (font_size 6)))
+	(text "a2" (rect 5 0 23 21)(font "Intel Clear" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 157 22)(font "Arial" (font_size 6)))
+)
+(pin
+	(input)
+	(rect 320 600 488 616)
+	(text "INPUT" (rect 125 0 167 15)(font "Arial" (font_size 6)))
+	(text "a3" (rect 5 0 23 21)(font "Intel Clear" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 157 22)(font "Arial" (font_size 6)))
+)
+(pin
+	(input)
+	(rect 320 552 488 568)
+	(text "INPUT" (rect 125 0 167 15)(font "Arial" (font_size 6)))
+	(text "a4" (rect 5 0 23 21)(font "Intel Clear" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 157 22)(font "Arial" (font_size 6)))
+)
+(pin
+	(input)
+	(rect 320 696 488 712)
+	(text "INPUT" (rect 125 0 167 15)(font "Arial" (font_size 6)))
+	(text "b1" (rect 5 0 23 21)(font "Intel Clear" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 157 22)(font "Arial" (font_size 6)))
+)
+(pin
+	(input)
+	(rect 320 624 488 640)
+	(text "INPUT" (rect 125 0 167 15)(font "Arial" (font_size 6)))
+	(text "b2" (rect 5 0 24 21)(font "Intel Clear" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 157 22)(font "Arial" (font_size 6)))
+)
+(pin
+	(input)
+	(rect 320 576 488 592)
+	(text "INPUT" (rect 125 0 167 15)(font "Arial" (font_size 6)))
+	(text "b3" (rect 5 0 24 21)(font "Intel Clear" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 157 22)(font "Arial" (font_size 6)))
+)
+(pin
+	(input)
+	(rect 320 528 488 544)
+	(text "INPUT" (rect 125 0 167 15)(font "Arial" (font_size 6)))
+	(text "b4" (rect 5 0 24 21)(font "Intel Clear" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 157 22)(font "Arial" (font_size 6)))
+)
+(pin
+	(input)
+	(rect 320 672 488 688)
+	(text "INPUT" (rect 125 0 167 15)(font "Arial" (font_size 6)))
+	(text "cin_1" (rect 5 0 44 21)(font "Intel Clear" ))
+	(pt 168 8)
+	(drawing
+		(line (pt 84 12)(pt 109 12))
+		(line (pt 84 4)(pt 109 4))
+		(line (pt 113 8)(pt 168 8))
+		(line (pt 84 12)(pt 84 4))
+		(line (pt 109 4)(pt 113 8))
+		(line (pt 109 12)(pt 113 8))
+	)
+	(text "VCC" (rect 128 7 157 22)(font "Arial" (font_size 6)))
+)
+(pin
+	(output)
+	(rect 392 128 408 304)
+	(text "OUTPUT" (rect 0 119 15 176)(font "Arial" (font_size 6))(vertical))
+	(text "cout_4" (rect 0 5 21 56)(font "Intel Clear" )(vertical))
+	(pt 8 176)
+	(drawing
+		(line (pt 8 177)(pt 8 125))
+		(line (pt 4 125)(pt 4 99))
+		(line (pt 12 125)(pt 12 99))
+		(line (pt 12 125)(pt 4 125))
+		(line (pt 4 99)(pt 8 95))
+		(line (pt 8 95)(pt 12 99))
+		(line (pt 12 99)(pt 8 95))
+	)
+	(rotate90)
+)
+(pin
+	(output)
+	(rect 440 128 456 304)
+	(text "OUTPUT" (rect 0 119 15 176)(font "Arial" (font_size 6))(vertical))
+	(text "sum_4" (rect 0 5 21 55)(font "Intel Clear" )(vertical))
+	(pt 8 176)
+	(drawing
+		(line (pt 8 177)(pt 8 125))
+		(line (pt 4 125)(pt 4 99))
+		(line (pt 12 125)(pt 12 99))
+		(line (pt 12 125)(pt 4 125))
+		(line (pt 4 99)(pt 8 95))
+		(line (pt 8 95)(pt 12 99))
+		(line (pt 12 99)(pt 8 95))
+	)
+	(rotate90)
+)
+(pin
+	(output)
+	(rect 1016 128 1032 304)
+	(text "OUTPUT" (rect 1 118 16 175)(font "Arial" (font_size 6))(vertical))
+	(text "sum_1" (rect -5 5 16 55)(font "Intel Clear" )(vertical))
+	(pt 8 176)
+	(drawing
+		(line (pt 8 176)(pt 8 124))
+		(line (pt 12 124)(pt 12 98))
+		(line (pt 4 124)(pt 4 98))
+		(line (pt 4 124)(pt 12 124))
+		(line (pt 12 98)(pt 8 94))
+		(line (pt 8 94)(pt 4 98))
+		(line (pt 4 98)(pt 8 94))
+	)
+	(flipx_rotate90)
+)
+(pin
+	(output)
+	(rect 848 128 864 304)
+	(text "OUTPUT" (rect 1 118 16 175)(font "Arial" (font_size 6))(vertical))
+	(text "sum_2" (rect -5 5 16 55)(font "Intel Clear" )(vertical))
+	(pt 8 176)
+	(drawing
+		(line (pt 8 176)(pt 8 124))
+		(line (pt 12 124)(pt 12 98))
+		(line (pt 4 124)(pt 4 98))
+		(line (pt 4 124)(pt 12 124))
+		(line (pt 12 98)(pt 8 94))
+		(line (pt 8 94)(pt 4 98))
+		(line (pt 4 98)(pt 8 94))
+	)
+	(flipx_rotate90)
+)
+(pin
+	(output)
+	(rect 664 128 680 304)
+	(text "OUTPUT" (rect 1 118 16 175)(font "Arial" (font_size 6))(vertical))
+	(text "sum_3" (rect -5 5 16 55)(font "Intel Clear" )(vertical))
+	(pt 8 176)
+	(drawing
+		(line (pt 8 176)(pt 8 124))
+		(line (pt 12 124)(pt 12 98))
+		(line (pt 4 124)(pt 4 98))
+		(line (pt 4 124)(pt 12 124))
+		(line (pt 12 98)(pt 8 94))
+		(line (pt 8 94)(pt 4 98))
+		(line (pt 4 98)(pt 8 94))
+	)
+	(flipx_rotate90)
+)
+(symbol
+	(rect 504 352 632 464)
+	(text "add" (rect 95 96 123 112)(font "Arial" ))
+	(text "inst" (rect 95 0 120 16)(font "Arial" ))
+	(port
+		(pt 128 80)
+		(input)
+		(text "a" (rect 0 0 9 16)(font "Arial" ))
+		(text "a" (rect 98 69 107 85)(font "Arial" ))
+		(line (pt 128 80)(pt 112 80))
+	)
+	(port
+		(pt 128 64)
+		(input)
+		(text "b" (rect 0 0 9 16)(font "Arial" ))
+		(text "b" (rect 98 53 107 69)(font "Arial" ))
+		(line (pt 128 64)(pt 112 64))
+	)
+	(port
+		(pt 128 48)
+		(input)
+		(text "cin" (rect 0 0 21 16)(font "Arial" ))
+		(text "cin" (rect 86 37 107 53)(font "Arial" ))
+		(line (pt 128 48)(pt 112 48))
+	)
+	(port
+		(pt 0 80)
+		(output)
+		(text "cout" (rect 0 0 31 16)(font "Arial" ))
+		(text "cout" (rect 16 69 47 85)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 64)
+		(output)
+		(text "sum" (rect 0 0 30 16)(font "Arial" ))
+		(text "sum" (rect 16 53 46 69)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(drawing
+		(rectangle (rect 16 16 112 96))
+	)
+	(rotate180)
+)
+(symbol
+	(rect 688 320 816 432)
+	(text "add" (rect 95 96 123 112)(font "Arial" ))
+	(text "inst1" (rect 84 -5 120 16)(font "Intel Clear" ))
+	(port
+		(pt 128 80)
+		(input)
+		(text "a" (rect 0 0 9 16)(font "Arial" ))
+		(text "a" (rect 98 69 107 85)(font "Arial" ))
+		(line (pt 128 80)(pt 112 80))
+	)
+	(port
+		(pt 128 64)
+		(input)
+		(text "b" (rect 0 0 9 16)(font "Arial" ))
+		(text "b" (rect 98 53 107 69)(font "Arial" ))
+		(line (pt 128 64)(pt 112 64))
+	)
+	(port
+		(pt 128 48)
+		(input)
+		(text "cin" (rect 0 0 21 16)(font "Arial" ))
+		(text "cin" (rect 86 37 107 53)(font "Arial" ))
+		(line (pt 128 48)(pt 112 48))
+	)
+	(port
+		(pt 0 80)
+		(output)
+		(text "cout" (rect 0 0 31 16)(font "Arial" ))
+		(text "cout" (rect 16 69 47 85)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 64)
+		(output)
+		(text "sum" (rect 0 0 30 16)(font "Arial" ))
+		(text "sum" (rect 16 53 46 69)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(drawing
+		(rectangle (rect 16 16 112 96))
+	)
+	(rotate180)
+)
+(symbol
+	(rect 872 288 1000 400)
+	(text "add" (rect 95 96 123 112)(font "Arial" ))
+	(text "inst2" (rect 84 -5 120 16)(font "Intel Clear" ))
+	(port
+		(pt 128 80)
+		(input)
+		(text "a" (rect 0 0 9 16)(font "Arial" ))
+		(text "a" (rect 98 69 107 85)(font "Arial" ))
+		(line (pt 128 80)(pt 112 80))
+	)
+	(port
+		(pt 128 64)
+		(input)
+		(text "b" (rect 0 0 9 16)(font "Arial" ))
+		(text "b" (rect 98 53 107 69)(font "Arial" ))
+		(line (pt 128 64)(pt 112 64))
+	)
+	(port
+		(pt 128 48)
+		(input)
+		(text "cin" (rect 0 0 21 16)(font "Arial" ))
+		(text "cin" (rect 86 37 107 53)(font "Arial" ))
+		(line (pt 128 48)(pt 112 48))
+	)
+	(port
+		(pt 0 80)
+		(output)
+		(text "cout" (rect 0 0 31 16)(font "Arial" ))
+		(text "cout" (rect 16 69 47 85)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 64)
+		(output)
+		(text "sum" (rect 0 0 30 16)(font "Arial" ))
+		(text "sum" (rect 16 53 46 69)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(drawing
+		(rectangle (rect 16 16 112 96))
+	)
+	(rotate180)
+)
+(symbol
+	(rect 1048 256 1176 368)
+	(text "add" (rect 95 96 123 112)(font "Arial" ))
+	(text "inst3" (rect 84 -5 120 16)(font "Intel Clear" ))
+	(port
+		(pt 128 80)
+		(input)
+		(text "a" (rect 0 0 9 16)(font "Arial" ))
+		(text "a" (rect 98 69 107 85)(font "Arial" ))
+		(line (pt 128 80)(pt 112 80))
+	)
+	(port
+		(pt 128 64)
+		(input)
+		(text "b" (rect 0 0 9 16)(font "Arial" ))
+		(text "b" (rect 98 53 107 69)(font "Arial" ))
+		(line (pt 128 64)(pt 112 64))
+	)
+	(port
+		(pt 128 48)
+		(input)
+		(text "cin" (rect 0 0 21 16)(font "Arial" ))
+		(text "cin" (rect 86 37 107 53)(font "Arial" ))
+		(line (pt 128 48)(pt 112 48))
+	)
+	(port
+		(pt 0 80)
+		(output)
+		(text "cout" (rect 0 0 31 16)(font "Arial" ))
+		(text "cout" (rect 16 69 47 85)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 64)
+		(output)
+		(text "sum" (rect 0 0 30 16)(font "Arial" ))
+		(text "sum" (rect 16 53 46 69)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(drawing
+		(rectangle (rect 16 16 112 96))
+	)
+	(rotate180)
+)
+(connector
+	(pt 400 432)
+	(pt 504 432)
+)
+(connector
+	(pt 448 416)
+	(pt 504 416)
+)
+(connector
+	(pt 400 304)
+	(pt 400 432)
+)
+(connector
+	(pt 448 304)
+	(pt 448 416)
+)
+(connector
+	(pt 688 400)
+	(pt 632 400)
+)
+(connector
+	(pt 872 368)
+	(pt 816 368)
+)
+(connector
+	(pt 1048 336)
+	(pt 1000 336)
+)
+(connector
+	(pt 1048 320)
+	(pt 1024 320)
+)
+(connector
+	(pt 1024 320)
+	(pt 1024 304)
+)
+(connector
+	(pt 872 352)
+	(pt 856 352)
+)
+(connector
+	(pt 856 304)
+	(pt 856 352)
+)
+(connector
+	(pt 672 304)
+	(pt 672 384)
+)
+(connector
+	(pt 1256 336)
+	(pt 1176 336)
+)
+(connector
+	(pt 1256 728)
+	(pt 488 728)
+)
+(connector
+	(pt 1256 336)
+	(pt 1256 728)
+)
+(connector
+	(pt 488 704)
+	(pt 1232 704)
+)
+(connector
+	(pt 1232 704)
+	(pt 1232 320)
+)
+(connector
+	(pt 1232 320)
+	(pt 1176 320)
+)
+(connector
+	(pt 488 680)
+	(pt 1208 680)
+)
+(connector
+	(pt 1208 680)
+	(pt 1208 304)
+)
+(connector
+	(pt 1208 304)
+	(pt 1176 304)
+)
+(connector
+	(pt 1040 368)
+	(pt 1000 368)
+)
+(connector
+	(pt 1040 656)
+	(pt 488 656)
+)
+(connector
+	(pt 1040 368)
+	(pt 1040 656)
+)
+(connector
+	(pt 488 632)
+	(pt 1024 632)
+)
+(connector
+	(pt 1024 632)
+	(pt 1024 352)
+)
+(connector
+	(pt 1024 352)
+	(pt 1000 352)
+)
+(connector
+	(pt 488 608)
+	(pt 856 608)
+)
+(connector
+	(pt 856 608)
+	(pt 856 400)
+)
+(connector
+	(pt 856 400)
+	(pt 816 400)
+)
+(connector
+	(pt 488 584)
+	(pt 840 584)
+)
+(connector
+	(pt 840 584)
+	(pt 840 384)
+)
+(connector
+	(pt 840 384)
+	(pt 816 384)
+)
+(connector
+	(pt 488 560)
+	(pt 672 560)
+)
+(connector
+	(pt 672 560)
+	(pt 672 432)
+)
+(connector
+	(pt 672 432)
+	(pt 632 432)
+)
+(connector
+	(pt 488 536)
+	(pt 648 536)
+)
+(connector
+	(pt 648 536)
+	(pt 648 416)
+)
+(connector
+	(pt 648 416)
+	(pt 632 416)
+)
+(connector
+	(pt 672 384)
+	(pt 688 384)
+)

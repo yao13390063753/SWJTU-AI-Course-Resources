@@ -1,0 +1,3 @@
+
+DELETE FROM person
+WHERE P_no = '000010';

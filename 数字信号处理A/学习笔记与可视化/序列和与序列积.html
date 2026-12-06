@@ -1,0 +1,75 @@
+<html style="margin:0;padding:0;">
+<div style="background-color:transparent;box-sizing:border-box;font-family:'Roboto','PingFang SC','Segoe UI',Arial,sans-serif;color:#1A1B1C;max-width:920px;margin:0 auto;">
+
+  <div style="padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(155,187,244,0.18),rgba(155,187,244,0.32));border:1px solid rgba(0,0,0,0.08);box-sizing:border-box;">
+    <div style="font-size:15px;font-weight:600;">序列和 / 序列积 / 卷积和 对比（PPT 1.2.2 节）</div>
+    <div style="font-size:12.5px;color:#4A4F58;margin-top:4px;line-height:1.5;">示例：x(n)=[1,2,3]，y(n)=[4,5,6]（均在 n=0,1,2 处非零）。三者计算方式完全不同。</div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;box-sizing:border-box;">
+
+    <!-- 序列和 -->
+    <div style="flex:1 1 270px;min-width:0;padding:12px 14px;background:rgba(162,221,170,0.18);border:1px solid rgba(0,0,0,0.08);border-radius:14px;box-sizing:border-box;">
+      <div style="font-size:13.5px;font-weight:600;">① 序列和</div>
+      <div style="font-size:13px;color:#2A2D33;margin-top:6px;line-height:1.7;">
+        z(n) = x(n) + y(n)<br>
+        <span style="font-size:12px;color:#6B7280;">同序号逐项相加</span>
+      </div>
+      <div style="margin-top:10px;font-size:12.5px;line-height:1.9;color:#2A2D33;font-family:monospace;">
+        n=0: 1+4 = <b>5</b><br>
+        n=1: 2+5 = <b>7</b><br>
+        n=2: 3+6 = <b>9</b>
+      </div>
+      <div style="margin-top:8px;padding:6px 10px;background:rgba(255,255,255,0.7);border-radius:8px;font-size:12.5px;color:#1A1B1C;">
+        结果：z(n)=[5, 7, 9]，长度不变
+      </div>
+    </div>
+
+    <!-- 序列积 -->
+    <div style="flex:1 1 270px;min-width:0;padding:12px 14px;background:rgba(155,187,244,0.18);border:1px solid rgba(0,0,0,0.08);border-radius:14px;box-sizing:border-box;">
+      <div style="font-size:13.5px;font-weight:600;">② 序列积（逐点积）</div>
+      <div style="font-size:13px;color:#2A2D33;margin-top:6px;line-height:1.7;">
+        z(n) = x(n) · y(n)<br>
+        <span style="font-size:12px;color:#6B7280;">同序号逐项相乘</span>
+      </div>
+      <div style="margin-top:10px;font-size:12.5px;line-height:1.9;color:#2A2D33;font-family:monospace;">
+        n=0: 1×4 = <b>4</b><br>
+        n=1: 2×5 = <b>10</b><br>
+        n=2: 3×6 = <b>18</b>
+      </div>
+      <div style="margin-top:8px;padding:6px 10px;background:rgba(255,255,255,0.7);border-radius:8px;font-size:12.5px;color:#1A1B1C;">
+        结果：z(n)=[4, 10, 18]，长度不变
+      </div>
+    </div>
+
+    <!-- 卷积和 -->
+    <div style="flex:1 1 270px;min-width:0;padding:12px 14px;background:rgba(234,102,104,0.1);border:1px solid rgba(0,0,0,0.08);border-radius:14px;box-sizing:border-box;">
+      <div style="font-size:13.5px;font-weight:600;color:#B3403F;">③ 卷积和（别搞混！）</div>
+      <div style="font-size:13px;color:#2A2D33;margin-top:6px;line-height:1.7;">
+        y(n)=Σ x(k)·h(n−k)<br>
+        <span style="font-size:12px;color:#6B7280;">翻转→移位→相乘→求和</span>
+      </div>
+      <div style="margin-top:10px;font-size:12.5px;line-height:1.9;color:#2A2D33;font-family:monospace;">
+        n=0: 1×4 = <b>4</b><br>
+        n=1: 1×5+2×4 = <b>13</b><br>
+        n=2: 1×6+2×5+3×4 = <b>28</b><br>
+        n=3: 2×6+3×5 = <b>27</b><br>
+        n=4: 3×6 = <b>18</b>
+      </div>
+      <div style="margin-top:8px;padding:6px 10px;background:rgba(255,255,255,0.7);border-radius:8px;font-size:12.5px;color:#1A1B1C;">
+        结果：[4,13,28,27,18]，长度=3+3−1=5
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:12px;padding:12px 14px;background:rgba(234,102,104,0.08);border:1px solid rgba(234,102,104,0.25);border-radius:14px;box-sizing:border-box;">
+    <div style="font-size:13px;font-weight:600;color:#B3403F;">关键辨析</div>
+    <div style="font-size:12.5px;line-height:1.8;color:#2A2D33;margin-top:6px;">
+      <b>序列积</b>是"同 n 相乘"，结果长度和原序列一样；<b>卷积和</b>是"翻转移位后交叉相乘再求和"，结果长度是两序列长度之和减 1。两者符号都可能用"·"或"*"，但 PPT 里卷积专门写作 x(n)∗h(n)，序列积写作 x(n)·y(n)，注意区分。
+    </div>
+  </div>
+
+  <div style="font-size:11px;color:#6B7280;margin-top:10px;line-height:1.5;">依据：第1章课件第22~28页（1.2.2 序列的基本运算）。示例数值为说明用。</div>
+</div>
+</html>

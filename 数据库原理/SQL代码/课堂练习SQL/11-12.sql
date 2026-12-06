@@ -1,0 +1,4 @@
+USE DBLab
+GO
+
+SELECT * FROM person;

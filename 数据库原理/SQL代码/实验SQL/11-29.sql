@@ -1,0 +1,22 @@
+USE DBLab_Check;
+GO
+
+ALTER TABLE salary
+ADD CONSTRAINT PK_salary
+PRIMARY KEY (P_no);
+GO
+
+ALTER TABLE person
+ADD CONSTRAINT PK_person
+PRIMARY KEY (P_no);
+GO
+
+ALTER TABLE customer
+ADD CONSTRAINT PK_customer
+PRIMARY KEY (Cust_no);
+GO
+
+ALTER TABLE orderdetail
+ADD CONSTRAINT PK_orderdetail
+PRIMARY KEY (Order_no);
+GO
